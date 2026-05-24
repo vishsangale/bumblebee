@@ -12,3 +12,4 @@ outputs/
 notebooks/.ipynb_checkpoints/
 .worktrees/
 worktrees/
+data/
