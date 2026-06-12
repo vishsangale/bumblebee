@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "litebench"
+version = "0.1.0"
+description = "A cheap, dependency-light evaluation harness for testing small/smaller LLMs in quick research loops."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Vish Sangale", email = "vish.m.sangale@gmail.com" }]
+keywords = ["llm", "evaluation", "benchmark", "research", "transformers"]
+dependencies = []
+
+[project.optional-dependencies]
+# Heavy backends are opt-in. The core harness runs on the stdlib alone.
+hf = ["torch>=2.1", "transformers>=4.40"]
+lm-eval = ["lm-eval>=0.4"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+litebench = "litebench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
